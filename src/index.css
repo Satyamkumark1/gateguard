@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #080c12;
+  --color-bg-secondary: #0f1623;
+  --color-bg-tertiary: #1a2332;
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #4b5563;
+  --color-accent-orange: #f97316;
+  --color-accent-blue: #3b82f6;
+  --color-accent-green: #22c55e;
+  --color-accent-purple: #a78bfa;
+  --color-accent-red: #ef4444;
+  --color-accent-yellow: #facc15;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #080c12;
+    --bg-secondary: #0f1623;
+    --bg-tertiary: #1a2332;
+    --text-primary: #f9fafb;
+    --text-secondary: #94a3b8;
+    --text-muted: #4b5563;
+    --accent-orange: #f97316;
+    --accent-blue: #3b82f6;
+    --accent-green: #22c55e;
+    --accent-purple: #a78bfa;
+    --accent-red: #ef4444;
+    --accent-yellow: #facc15;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(8px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes ping {
+  0%      { transform: scale(1); opacity: 0.75; }
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes emergency-pulse {
+  0%, 100% { background: rgba(239,68,68,0.12); }
+  50%       { background: rgba(239,68,68,0.22); }
+}
+
+/* ─── Animation utilities ───────────────────── */
+.animate-pulse-glow  { animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.animate-slide-in-right { animation: slide-in-right 0.3s ease-out forwards; }
+.animate-marquee     { animation: marquee 28s linear infinite; }
+.animate-ping        { animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.animate-fade-in     { animation: fade-in 0.25s ease-out; }
+
+/* ─── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
