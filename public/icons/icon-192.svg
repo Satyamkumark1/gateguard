@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'>
+  <rect width='192' height='192' rx='40' fill='%23080c12'/>
+  <rect width='192' height='192' rx='40' fill='url(%23g)'/>
+  <defs>
+    <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0' stop-color='%23f97316' stop-opacity='0.3'/>
+      <stop offset='1' stop-color='%233b82f6' stop-opacity='0.2'/>
+    </linearGradient>
+  </defs>
+  <text x='96' y='120' font-size='90' text-anchor='middle' font-family='Arial'>🏟️</text>
+  <text x='96' y='165' font-size='18' font-weight='900' text-anchor='middle' font-family='Arial' fill='%23f97316'>GATEGUARD</text>
+</svg>
