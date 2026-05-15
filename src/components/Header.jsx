@@ -1,8 +1,8 @@
 import React from 'react';
-import { LogOut, Volume2, VolumeX, AlertTriangle, Play, Square, Zap, Radio } from 'lucide-react';
+import { LogOut, Volume2, VolumeX, AlertTriangle, Play, Square, Zap, Monitor, Globe } from 'lucide-react';
 import { cn } from '../lib/utils';
 
-export default function Header({ role, onLogout, isDemoMode, setIsDemoMode, demoElapsed, isEmergency, toggleEmergency, soundEnabled, setSoundEnabled }) {
+export default function Header({ role, onLogout, isDemoMode, setIsDemoMode, demoElapsed, isEmergency, toggleEmergency, soundEnabled, setSoundEnabled, lang, toggleLang, onOpenMultiTab }) {
   const roleColor = role === 'Fan' ? '#3b82f6' : role === 'Steward' ? '#22c55e' : '#f97316';
   const roleEmoji = role === 'Fan' ? '🎟️' : role === 'Steward' ? '🦺' : '🛡️';
 
@@ -50,6 +50,28 @@ export default function Header({ role, onLogout, isDemoMode, setIsDemoMode, demo
               ? <Volume2 className="w-4 h-4 text-text-secondary" />
               : <VolumeX className="w-4 h-4 text-text-muted" />}
           </button>
+
+          {/* Language toggle */}
+          <button
+            onClick={toggleLang}
+            className="w-8 h-8 flex items-center justify-center rounded-lg transition-colors"
+            style={{ background: 'rgba(255,255,255,0.06)', color: '#94a3b8' }}
+            title={lang === 'en' ? 'हिंदी में बदलें' : 'Switch to English'}
+          >
+            <Globe className="w-4 h-4" />
+          </button>
+
+          {/* Multi-tab launcher */}
+          {role === 'Authority' && (
+            <button
+              onClick={onOpenMultiTab}
+              className="w-8 h-8 flex items-center justify-center rounded-lg transition-colors"
+              style={{ background: 'rgba(255,255,255,0.06)' }}
+              title="Open Multi-Tab Demo (M)"
+            >
+              <Monitor className="w-4 h-4 text-text-secondary" />
+            </button>
+          )}
 
           {role === 'Authority' && (
             <button
