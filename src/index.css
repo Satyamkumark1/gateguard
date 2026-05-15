@@ -82,6 +82,10 @@
   to   { opacity: 1; transform: scale(1); }
 }
 
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+
 @keyframes emergency-pulse {
   0%, 100% { background: rgba(239,68,68,0.12); }
   50%       { background: rgba(239,68,68,0.22); }
@@ -93,9 +97,18 @@
 .animate-marquee     { animation: marquee 28s linear infinite; }
 .animate-ping        { animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
 .animate-fade-in     { animation: fade-in 0.25s ease-out; }
+.animate-dash        { animation: dash-flow 1s linear infinite; }
 
 /* ─── Scrollbar ─────────────────────────────── */
 ::-webkit-scrollbar { width: 3px; height: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

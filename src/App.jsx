@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import RolePicker from './components/RolePicker';
+import FanTicketLogin from './components/FanTicketLogin';
 import Header from './components/Header';
 import StatsBar from './components/StatsBar';
 import GateCard from './components/GateCard';
@@ -15,6 +16,8 @@ import PostDemoReport from './components/PostDemoReport';
 import SOSButton from './components/SOSButton';
 import MultiTabLauncher from './components/MultiTabLauncher';
 import PWAInstallBanner from './components/PWAInstallBanner';
+import InStadiumMap from './components/InStadiumMap';
+import FoodOrdering from './components/FoodOrdering';
 
 import { useRoleSession } from './hooks/useRoleSession';
 import { useBroadcastSync } from './hooks/useBroadcastSync';
@@ -28,12 +31,12 @@ import { useIncidentLog } from './hooks/useIncidentLog';
 import { useToasts } from './hooks/useToasts';
 import { useI18n } from './hooks/useI18n';
 
-import { LayoutGrid, Map as MapIcon, Bot, MessageSquare, FileText, Heart } from 'lucide-react';
+import { LayoutGrid, Map as MapIcon, Bot, MessageSquare, FileText, Heart, MapPinned, UtensilsCrossed } from 'lucide-react';
 import { cn } from './lib/utils';
 
 export default function App() {
-  const { role, setRole, logout } = useRoleSession();
-  const { lang, toggleLang, t } = useI18n();
+  const { role, setRole, fanTicket, login, logout } = useRoleSession();
+  const { lang, setLang, t, LANGUAGES } = useI18n();
   const [activeTab, setActiveTab] = useState('gates');
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -104,7 +107,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [role, isEmergency, toggleEmergency, isDemoMode, handleDemoModeChange, toggleLang]);
+  }, [role, isEmergency, toggleEmergency, isDemoMode, handleDemoModeChange, setLang]);
 
   const { gates, demoElapsed } = useCrowdSimulation({
     isDemoMode, setIsDemoMode: handleDemoModeChange, isEmergency, toggleEmergency, logIncident, role
@@ -120,14 +123,16 @@ export default function App() {
   }, [logIncident, emit, addToast]);
 
   if (!role) {
-    return <RolePicker setRole={setRole} />;
+    return <FanTicketLogin onLogin={login} />;
   }
 
   const TABS = [
-    { id: 'gates', label: t('gates'), icon: LayoutGrid },
-    { id: 'map',   label: t('map'),   icon: MapIcon },
-    { id: 'ai',    label: t('ai'),    icon: Bot },
-    { id: 'feed',  label: t('feed'),  icon: MessageSquare },
+    { id: 'gates',  label: t('gates'), icon: LayoutGrid },
+    { id: 'map',    label: t('map'),   icon: MapIcon },
+    { id: 'inside', label: t('inside') || 'Inside', icon: MapPinned },
+    { id: 'food',   label: t('food') || 'Food',     icon: UtensilsCrossed },
+    { id: 'ai',     label: t('ai'),    icon: Bot },
+    { id: 'feed',   label: t('feed'),  icon: MessageSquare },
     ...(role !== 'Fan' ? [{ id: 'logs', label: t('logs'), icon: FileText }] : []),
   ];
 
@@ -138,7 +143,7 @@ export default function App() {
         isDemoMode={isDemoMode} setIsDemoMode={handleDemoModeChange} demoElapsed={demoElapsed}
         isEmergency={isEmergency} toggleEmergency={toggleEmergency}
         soundEnabled={soundEnabled} setSoundEnabled={setSoundEnabled}
-        lang={lang} toggleLang={toggleLang}
+        lang={lang} setLang={setLang} LANGUAGES={LANGUAGES}
         onOpenMultiTab={() => setShowMultiTab(true)}
       />
 
@@ -159,6 +164,18 @@ export default function App() {
             {gates.map(gate => (
               <GateCard key={gate.id} gate={gate} onClick={setSelectedGate} />
             ))}
+          </div>
+        )}
+
+        {activeTab === 'inside' && (
+          <div className="animate-slide-in-right">
+            <InStadiumMap fanTicket={fanTicket} />
+          </div>
+        )}
+
+        {activeTab === 'food' && (
+          <div className="animate-slide-in-right">
+            <FoodOrdering seatNumber={fanTicket?.seatCode} />
           </div>
         )}
 
@@ -230,12 +247,13 @@ export default function App() {
 
       {/* Mobile Bottom Navigation */}
       <nav
-        className="fixed bottom-0 left-0 w-full md:hidden flex justify-around"
+        className="fixed bottom-0 left-0 w-full md:hidden flex overflow-x-auto hide-scrollbar"
         style={{
           background: 'rgba(8,12,18,0.97)',
           backdropFilter: 'blur(20px)',
           borderTop: `1px solid ${role === 'Fan' ? 'rgba(59,130,246,0.2)' : role === 'Steward' ? 'rgba(34,197,94,0.2)' : 'rgba(249,115,22,0.2)'}`,
           paddingBottom: 'env(safe-area-inset-bottom, 6px)',
+          WebkitOverflowScrolling: 'touch',
         }}
       >
         {TABS.map(tab => {
@@ -245,18 +263,20 @@ export default function App() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className="flex flex-col items-center py-2 px-2 flex-1 transition-all"
+              className="flex flex-col items-center justify-center py-2 min-w-[60px] flex-1 transition-all"
               style={{ color: isActive ? activeColor : 'rgba(255,255,255,0.3)' }}
             >
               <div
-                className="w-8 h-7 rounded-lg flex items-center justify-center mb-0.5 transition-all"
+                className="w-8 h-8 rounded-full flex items-center justify-center mb-0.5 transition-all"
                 style={{ background: isActive ? `${activeColor}18` : 'transparent' }}
               >
-                <tab.icon className="w-4.5 h-4.5" style={{ width: 18, height: 18 }} />
+                <tab.icon className="w-4.5 h-4.5" style={{ width: isActive ? 20 : 18, height: isActive ? 20 : 18 }} />
               </div>
-              <span className="text-[8px] font-bold uppercase tracking-wider" style={{ color: isActive ? activeColor : 'rgba(255,255,255,0.25)' }}>
-                {tab.label}
-              </span>
+              {isActive && (
+                <span className="text-[9px] font-bold tracking-wide" style={{ color: activeColor }}>
+                  {tab.label}
+                </span>
+              )}
             </button>
           );
         })}

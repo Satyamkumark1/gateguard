@@ -2,7 +2,7 @@ import React from 'react';
 import { LogOut, Volume2, VolumeX, AlertTriangle, Play, Square, Zap, Monitor, Globe } from 'lucide-react';
 import { cn } from '../lib/utils';
 
-export default function Header({ role, onLogout, isDemoMode, setIsDemoMode, demoElapsed, isEmergency, toggleEmergency, soundEnabled, setSoundEnabled, lang, toggleLang, onOpenMultiTab }) {
+export default function Header({ role, onLogout, isDemoMode, setIsDemoMode, demoElapsed, isEmergency, toggleEmergency, soundEnabled, setSoundEnabled, lang, setLang, LANGUAGES, onOpenMultiTab }) {
   const roleColor = role === 'Fan' ? '#3b82f6' : role === 'Steward' ? '#22c55e' : '#f97316';
   const roleEmoji = role === 'Fan' ? '🎟️' : role === 'Steward' ? '🦺' : '🛡️';
 
@@ -52,14 +52,25 @@ export default function Header({ role, onLogout, isDemoMode, setIsDemoMode, demo
           </button>
 
           {/* Language toggle */}
-          <button
-            onClick={toggleLang}
-            className="w-8 h-8 flex items-center justify-center rounded-lg transition-colors"
-            style={{ background: 'rgba(255,255,255,0.06)', color: '#94a3b8' }}
-            title={lang === 'en' ? 'हिंदी में बदलें' : 'Switch to English'}
-          >
-            <Globe className="w-4 h-4" />
-          </button>
+          <div className="relative">
+            <select
+              value={lang}
+              onChange={e => setLang(e.target.value)}
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+            >
+              {LANGUAGES?.map(l => (
+                <option key={l.code} value={l.code}>{l.native} ({l.label})</option>
+              ))}
+            </select>
+            <button
+              className="flex items-center gap-1.5 px-2.5 h-8 rounded-lg transition-colors"
+              style={{ background: 'rgba(255,255,255,0.06)', color: '#94a3b8' }}
+              title="Change Language"
+            >
+              <Globe className="w-4 h-4" />
+              <span className="text-[11px] font-bold uppercase">{lang}</span>
+            </button>
+          </div>
 
           {/* Multi-tab launcher */}
           {role === 'Authority' && (

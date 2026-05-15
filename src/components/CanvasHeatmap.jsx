@@ -23,7 +23,7 @@ export default function CanvasHeatmap({ gates, isEmergency, onGateClick }) {
     const H = canvas.height;
     const cx = W / 2;
     const cy = H / 2;
-    const R = Math.min(W, H) * 0.38; // Stadium ring radius
+    const R = Math.min(W, H) * 0.28; // Reduced stadium ring radius to fit labels
     const gateR = R + Math.min(W, H) * 0.13; // Gate positions (outside ring)
 
     ctx.clearRect(0, 0, W, H);
@@ -143,17 +143,17 @@ export default function CanvasHeatmap({ gates, isEmergency, onGateClick }) {
 
       // Gate letter
       ctx.fillStyle = 'rgba(0,0,0,0.85)';
-      ctx.font = `bold ${Math.round(R * 0.1)}px system-ui, sans-serif`;
+      ctx.font = `bold ${Math.max(12, Math.round(R * 0.12))}px system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(gate.id, gx, gy);
 
       // "Gate X" label outside
-      const labelDist = gateR + 20;
+      const labelDist = gateR + 14;
       const lx = cx + labelDist * Math.cos(rad);
       const ly = cy + labelDist * Math.sin(rad);
       ctx.fillStyle = 'rgba(255,255,255,0.75)';
-      ctx.font = `600 ${Math.round(R * 0.07)}px system-ui, sans-serif`;
+      ctx.font = `600 ${Math.max(10, Math.round(R * 0.09))}px system-ui, sans-serif`;
       ctx.fillText(`Gate ${gate.id}`, lx, ly);
 
       ctx.globalAlpha = 1;
@@ -161,13 +161,13 @@ export default function CanvasHeatmap({ gates, isEmergency, onGateClick }) {
 
     // ── Center text ────────────────────────────────────────
     ctx.fillStyle = 'rgba(255,255,255,0.3)';
-    ctx.font = `bold ${Math.round(R * 0.1)}px system-ui, sans-serif`;
+    ctx.font = `bold ${Math.max(10, Math.round(R * 0.12))}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('SVNS STADIUM', cx, cy - R * 0.06);
+    ctx.fillText('SVNS STADIUM', cx, cy - R * 0.08);
     ctx.fillStyle = 'rgba(255,255,255,0.18)';
-    ctx.font = `${Math.round(R * 0.07)}px system-ui, sans-serif`;
-    ctx.fillText('RAIPUR • IPL 2026', cx, cy + R * 0.06);
+    ctx.font = `${Math.max(8, Math.round(R * 0.08))}px system-ui, sans-serif`;
+    ctx.fillText('RAIPUR • IPL 2026', cx, cy + R * 0.08);
 
   }, [gates, isEmergency]);
 
